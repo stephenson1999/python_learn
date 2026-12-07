@@ -1,57 +1,88 @@
-N=9
-def printing(arr):
-    for i in range(N):
-        for j in range(N):
-            print(arr[i][j],end=" ")
+def printgrid(arr):
+    for i in range(9):
+        for j in range(9):
+            print(arr[i][j], end=" ")
         print()
 
-def issafe(grid,row,col,num):
-    for x in range(9):
-        if grid[row][x]==num:
-            return False
-        
-    for x in range(9):
-        if grid[x][col]==num:
-            return False
 
-    startRow = row-row%3
-    startCol = col-col%3
-
-    for i in range(3):
-        for j in range(3):
-            if grid[i+startRow][j+startCol]==num:
-                return False
-    return True
-
-def solveSudoku(grid, row, col):
-    if (row==N-1 and col==N):
-        return True
-    if col==N:
-        row+=1
-        col=0
-    if grid[row][col]>0:
-        return solveSudoku(grid,row,col+1)
-    
-    for num in range(1,N+1,1):
-        if issafe(grid,row,col,num):
-            grid[row][col] = num
-            if solveSudoku(grid,row,col+1):
+def find_empty_location(arr, l):
+    for row in range(9):
+        for col in range(9):
+            if arr[row][col] == 0:
+                l[0] = row
+                l[1] = col
                 return True
-        grid[row][col]=0
     return False
 
-grid=[[3,0,6,5,0,8,4,0,0],
-    [5,2,0,0,0,0,0,0,0],
-    [0,8,7,0,0,0,0,3,1],
-    [0,0,3,0,1,0,0,8,0],
-    [9,0,0,8,6,3,0,0,5],
-    [0,5,0,0,9,0,6,0,0],
-    [1,3,0,0,0,0,2,5,0],
-    [0,0,0,0,0,0,0,7,4],
-    [0,0,5,2,0,6,2,0,0]]
 
-if (solveSudoku(grid,0,0)):
-    printing(grid)
+def used_in_row(arr, row, num):
+    for i in range(9):
+        if arr[row][i] == num:
+            return True
+    return False
 
-else:
-    print("NO Solution exists!!")
+
+def used_in_col(arr, col, num):
+    for i in range(9):
+        if arr[i][col] == num:
+            return True
+    return False
+
+
+def used_in_box(arr, row, col, num):
+    for i in range(3):
+        for j in range(3):
+            if arr[i + row][j + col] == num:
+                return True
+    return False
+
+
+def chk_loc_isSafe(arr, row, col, num):
+    return (
+        not used_in_row(arr, row, num)
+        and not used_in_col(arr, col, num)
+        and not used_in_box(
+            arr, row - row % 3, col - col % 3, num
+        )
+    )
+
+
+def sudoku_solve(arr):
+    l = [0, 0]
+
+    if not find_empty_location(arr, l):
+        return True
+
+    row = l[0]
+    col = l[1]
+
+    for num in range(1, 10):
+        if chk_loc_isSafe(arr, row, col, num):
+            arr[row][col] = num
+
+            if sudoku_solve(arr):
+                return True
+
+            arr[row][col] = 0
+
+    return False
+
+
+if __name__ == "__main__":
+    grid = [
+        [3, 0, 6, 5, 0, 8, 4, 0, 0],
+        [5, 2, 0, 0, 0, 0, 0, 0, 0],
+        [0, 8, 7, 0, 0, 0, 0, 3, 1],
+        [0, 0, 3, 0, 1, 0, 0, 8, 0],
+        [9, 0, 0, 8, 6, 3, 0, 0, 5],
+        [0, 5, 0, 0, 9, 0, 6, 0, 0],
+        [1, 3, 0, 0, 0, 0, 2, 5, 0],
+        [0, 0, 0, 0, 0, 0, 0, 7, 4],
+        [0, 0, 5, 2, 0, 6, 3, 0, 0]
+    ]
+
+    if sudoku_solve(grid):
+        print("Sudoku solved successfully!\n")
+        printgrid(grid)
+    else:
+        print("No solution exists.")
