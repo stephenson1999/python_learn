@@ -1,88 +1,46 @@
-def printgrid(arr):
-    for i in range(9):
-        for j in range(9):
-            print(arr[i][j], end=" ")
-        print()
+n = 4
 
-
-def find_empty_location(arr, l):
-    for row in range(9):
-        for col in range(9):
-            if arr[row][col] == 0:
-                l[0] = row
-                l[1] = col
-                return True
+def isValid(n, maze, x, y, res):
+    if x >= 0 and y >= 0 and x < n and y < n and maze[x][y] == 1 and res[x][y] == 0 :
+        return True
     return False
 
+def RatMaze(n, maze, move_x, move_y, x, y, res):
 
-def used_in_row(arr, row, num):
-    for i in range(9):
-        if arr[row][i] == num:
-            return True
-    return False
-
-
-def used_in_col(arr, col, num):
-    for i in range(9):
-        if arr[i][col] == num:
-            return True
-    return False
-
-
-def used_in_box(arr, row, col, num):
-    for i in range(3):
-        for j in range(3):
-            if arr[i + row][j + col] == num:
-                return True
-    return False
-
-
-def chk_loc_isSafe(arr, row, col, num):
-    return (
-        not used_in_row(arr, row, num)
-        and not used_in_col(arr, col, num)
-        and not used_in_box(
-            arr, row - row % 3, col - col % 3, num
-        )
-    )
-
-
-def sudoku_solve(arr):
-    l = [0, 0]
-
-    if not find_empty_location(arr, l):
+    if x == n-1 and y == n-1:
         return True
 
-    row = l[0]
-    col = l[1]
+    for i in range(4):
+        x_new = x + move_x[i]
+        y_new = y + move_y[i]
 
-    for num in range(1, 10):
-        if chk_loc_isSafe(arr, row, col, num):
-            arr[row][col] = num
-
-            if sudoku_solve(arr):
+        if isValid(n, maze, x_new, y_new, res):
+            res[x_new][y_new] = 1
+            if RatMaze(n, maze, move_x, move_y, x_new, y_new, res):
                 return True
-
-            arr[row][col] = 0
-
+            res[x_new][y_new] = 0
     return False
 
+def solveMaze(maze):
+    res = [[0 for i in range(n)] for i in range(n)]
+    res[0][0] - 1
+    move_x = [-1, 1, 0, 0]
+    move_y = [0, 0, -1, 1]
+
+    if RatMaze(n, maze, move_x, move_y, 0, 0, res):
+        for i in range(n):
+            for j in range(n):
+                print(res[i][j], end=' ')
+            print()
+
+    else:
+        print('Solution does not exist')
 
 if __name__ == "__main__":
-    grid = [
-        [3, 0, 6, 5, 0, 8, 4, 0, 0],
-        [5, 2, 0, 0, 0, 0, 0, 0, 0],
-        [0, 8, 7, 0, 0, 0, 0, 3, 1],
-        [0, 0, 3, 0, 1, 0, 0, 8, 0],
-        [9, 0, 0, 8, 6, 3, 0, 0, 5],
-        [0, 5, 0, 0, 9, 0, 6, 0, 0],
-        [1, 3, 0, 0, 0, 0, 2, 5, 0],
-        [0, 0, 0, 0, 0, 0, 0, 7, 4],
-        [0, 0, 5, 2, 0, 6, 3, 0, 0]
-    ]
 
-    if sudoku_solve(grid):
-        print("Sudoku solved successfully!\n")
-        printgrid(grid)
-    else:
-        print("No solution exists.")
+    maze = [[1,1,1,0],
+            [0,1,1,1],
+            [1,1,0,1],
+            [0,1,1,1],]
+
+    solveMaze(maze)
