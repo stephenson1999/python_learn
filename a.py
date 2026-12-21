@@ -1,19 +1,24 @@
+def printJobScheduling(arr,t):
+    n = len(arr)
+    for i in range(n):
+        for j in range(n-1-i):
+            if arr[j][2]<arr[j+1][2]:
+                arr[j], arr[j+1] = arr[j+1],arr[j]
+            result = [False]*t
+            job = ['-1']* t
+            for i in range(len(arr)):
+                for j in range(min(t-1, arr[i][1]-1),-1,-1):
+                    if result[j] is False:
+                        result[j] = True
+                        job[j] = arr[i][0]
+                        break
+            print(job)
 
-maze = [
-    [0, 0, 1, 0],
-    [1, 0, 1, 0]
-]
-
-row = 0
-col = 0
-
-while row < len(maze):
-
-    if maze[row][col] == 1:
-        print("Found one!")
-        
-    col += 1
-
-    if col == len(maze[0]):
-        col = 0
-        row += 1
+if __name__ == "__main__":
+    arr=[['a',2,100],
+         ['b',2,19],
+         ['c',2,27],
+         ['d',1,25],
+         ['a',3,15]]
+    print("Maximum Profit sequence of jobs")
+    printJobScheduling(arr,3)
