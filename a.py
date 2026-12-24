@@ -1,24 +1,43 @@
-def printJobScheduling(arr,t):
-    n = len(arr)
-    for i in range(n):
-        for j in range(n-1-i):
-            if arr[j][2]<arr[j+1][2]:
-                arr[j], arr[j+1] = arr[j+1],arr[j]
-            result = [False]*t
-            job = ['-1']* t
-            for i in range(len(arr)):
-                for j in range(min(t-1, arr[i][1]-1),-1,-1):
-                    if result[j] is False:
-                        result[j] = True
-                        job[j] = arr[i][0]
-                        break
-            print(job)
+codes = []
+for i in range(8):
+    n = bin(i)
+    v = n[2:]
+    v = v.zfill(3)
+    codes.append(v)
 
-if __name__ == "__main__":
-    arr=[['a',2,100],
-         ['b',2,19],
-         ['c',2,27],
-         ['d',1,25],
-         ['a',3,15]]
-    print("Maximum Profit sequence of jobs")
-    printJobScheduling(arr,3)
+profit = [10,20,5]
+
+weight = [5,8,2]
+
+total_profits = []
+
+total_weights = []
+
+for i in range(8):  
+    profits = []
+    weights = []
+    for n in range(3):
+        if int(codes[i][n]) == 1:
+            profits.append(profit[n])
+            weights.append(weight[n])
+    total_profits.append(sum(profits))
+    total_weights.append(sum(weights))
+
+correct_weights = []
+correct_profits = []
+for i in range(8):
+    if total_weights[i] <= 8:
+        correct_weights.append(total_weights[i])
+        correct_profits.append(total_profits[i])
+
+most_profit = max(correct_profits)
+print("The most money you can get is: ",most_profit)
+
+
+
+
+
+
+    
+        
+        
