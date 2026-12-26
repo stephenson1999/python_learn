@@ -1,43 +1,24 @@
-import heapq
+import itertools
+job_id = [1,2,3,4]
+time_required = [3,1,2,5]
+daily_lose = [4,5,2,3]
+pathes = list(itertools.permutations(job_id))
+total_loses = []
 
-class node:
-    def __init__(self, freq, symbol, left=None, right=None):
-        self.freq = freq
-        self.symbol = symbol
-        self.left = left
-        self.right = right
-        self.huff = ' '
+for i in range(len(pathes)):
+    job_sequence = pathes[i]
+    time_sequence = []
+    lose_sequence = [daily_lose[job_sequence[i] - 1] for i in range(len(job_sequence))]
+    individual_losses = []
+    for n in job_sequence:
+        time_sequence.append(time_required[n-1])
+    time_used = [sum(time_sequence[:i]) for i in range(len(time_sequence))]
+    for f in range(len(job_sequence)):
+        individual_losses.append(lose_sequence[f] * time_used[f])
+    total_loses.append(sum(individual_losses))
 
-    def __lt__(self, nxt):
-        return self.freq < nxt.freq
+best_index = total_loses.index(min(total_loses))
+print(pathes[best_index])
 
-def printHodes(node, val=' '):
-    newVal = val + str(node.huff)
-    if (node.left):
-        printHodes(node.left, newVal)
-    if (node.right):
-        printHodes(node.right, newVal)
-    if not node.left and not node.right:
-        print(f"{node.symbol} -> {newVal}")
 
-chars = ['e','b','c','d','a','f']
 
-freq = [5,9,12,13,16,45]
-
-nodes = []
-
-for x in range(len(chars)):
-    heapq.heappush(nodes, node(freq[x], chars[x]))
-
-while len(nodes) > 1:
-    left = heapq.heappop(nodes)
-    right = heapq.heappop(nodes)
-
-    left.huff = 0
-    right.huff = 1
-
-    newNode = node(left.freq+right.freq, left.symbol+right.symbol, left, right)
-
-    heapq.heappush(nodes, newNode)
-
-printHodes(nodes[0])
