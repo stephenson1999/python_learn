@@ -1,20 +1,10 @@
-def MaxAct(arr,n):
-    selected = []
-    Activity.sort(key = lambda x:x[1])
-    i = 0
-    selected.append(arr[i])
-    for j in range(1,n):
-        if arr[j][0] < arr[i][1]:
-            selected.append(arr[j])
-            i = j
-    return selected
+bolts = [1,3,2,5,4]
+nutes = [5,2,3,4,1]
 
-if __name__ == "__main__":
-    Activity = [[5,9],[1,2],[3,4],[0,6],[5,7],[8,9]]
-    n = len(Activity)
-    selected = MaxAct(Activity,n)
-    print("Selected Activites: ")
-    print(selected[0], end=" ")
-    for i in range(1, len(selected)):
-        print(",", end = " ")
-        print(selected[i], end=" ")
+bolts.sort()
+nutes.sort()
+
+for i in range(len(bolts)):
+    if bolts[i] == nutes[i]:
+        print(f"Match found: {bolts[i]}, and {nutes[i]}.")
+        
